@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Dashboard - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <h2>HelpDesk</h2>
+
+      <div>
+        <span id="welcomeUser">Employee</span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <h1>Employee Dashboard</h1>
+      <p>Manage and track your support tickets.</p>
+
+      <section class="dashboard-cards">
+        <div class="dashboard-card">
+          <h3>Total Tickets</h3>
+          <p id="totalTickets">0</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Open Tickets</h3>
+          <p id="openTickets">0</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>In Progress</h3>
+          <p id="inProgressTickets">0</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Resolved</h3>
+          <p id="resolvedTickets">0</p>
+        </div>
+      </section>
+
+      <section class="dashboard-actions">
+        <a href="create-ticket.html" class="action-link"> Create New Ticket </a>
+
+        <a href="my-tickets.html" class="action-link"> View My Tickets </a>
+      </section>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/employee.js"></script>
+    <script>
+    if (!checkRole(["EMPLOYEE", "ADMIN"])) {
+        throw new Error("Access denied");
+    }
+</script>
+  </body>
+</html>

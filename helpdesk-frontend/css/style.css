@@ -1,0 +1,510 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --danger: #dc2626;
+    --danger-dark: #b91c1c;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* =====================================
+   2. LOGIN AND REGISTER
+===================================== */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.auth-box h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.auth-box > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    background: var(--white);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   3. DASHBOARD HEADER
+===================================== */
+
+.dashboard-header {
+    background: var(--white);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-header h2 {
+    color: var(--primary);
+}
+
+.dashboard-header div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-logout {
+    background: var(--danger);
+    color: var(--white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.btn-logout:hover {
+    background: var(--danger-dark);
+}
+
+/* =====================================
+   4. DASHBOARD CONTAINER
+===================================== */
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.dashboard-container h1 {
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   5. DASHBOARD CARDS
+===================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+}
+
+.dashboard-card h3 {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* =====================================
+   6. DASHBOARD ACTIONS
+===================================== */
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.action-link {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 6px;
+}
+
+.action-link:hover {
+    background: var(--primary-dark);
+}
+
+/* =====================================
+   7. TABLE STYLES
+===================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.ticket-table,
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ticket-table {
+    min-width: 600px;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #eef5ff;
+    color: #243b70;
+    font-size: 14px;
+}
+
+td {
+    color: #475569;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.ticket-table a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.ticket-table a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   8. TICKET FORM
+===================================== */
+
+.ticket-form-box {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* =====================================
+   9. TICKET DETAILS
+===================================== */
+
+.ticket-details-card {
+    background: var(--white);
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.ticket-details-card p {
+    margin-bottom: 18px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   10. COMMENTS
+===================================== */
+
+.comments-section {
+    background: var(--white);
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.comments-section h2 {
+    margin-bottom: 20px;
+}
+
+.comment-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.comment-box h4 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.comment-box p {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.comment-box small {
+    color: var(--muted);
+}
+
+/* =====================================
+   11. ADMIN ACTION BUTTONS
+===================================== */
+
+.priority-select {
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.update-btn,
+.delete-btn {
+    margin: 3px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 5px;
+    color: var(--white);
+}
+
+.update-btn {
+    background: var(--primary);
+}
+
+.update-btn:hover {
+    background: var(--primary-dark);
+}
+
+.delete-btn {
+    background: var(--danger);
+}
+
+.delete-btn:hover {
+    background: var(--danger-dark);
+}
+
+/* =====================================
+   12. RESPONSIVE DESIGN - TABLETS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-header {
+        padding: 15px 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+    }
+
+    .action-link {
+        text-align: center;
+    }
+
+    .dashboard-container {
+        margin: 25px auto;
+    }
+}
+
+/* =====================================
+   13. RESPONSIVE DESIGN - MOBILES
+===================================== */
+
+@media (max-width: 480px) {
+
+    .auth-box {
+        padding: 25px 20px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .dashboard-header div {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .dashboard-container {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    .dashboard-container h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-card p {
+        font-size: 26px;
+    }
+
+    .dashboard-actions {
+        gap: 10px;
+    }
+
+    .ticket-details-card,
+    .comments-section {
+        padding: 18px;
+    }
+
+    .table-container {
+        border-radius: 8px;
+    }
+}
+
+/* =====================================
+   14. ACCESSIBILITY
+===================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}

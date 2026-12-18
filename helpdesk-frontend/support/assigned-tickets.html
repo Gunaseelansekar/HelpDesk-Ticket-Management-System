@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assigned Tickets - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <h2>HelpDesk</h2>
+      <div>
+        <a href="dashboard.html" class="action-link">Dashboard</a>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <h1>Assigned Tickets</h1>
+      <p>View and manage tickets assigned to you.</p>
+
+      <div class="table-container">
+        <table class="ticket-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Created By</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="assignedTicketTable">
+            <tr>
+              <td colspan="6">Loading tickets...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/assigned-tickets.js"></script>
+    <script>
+    if (!checkRole(["SUPPORT", "ADMIN"])) {
+        throw new Error("Access denied");
+    }
+</script>
+  </body>
+</html>

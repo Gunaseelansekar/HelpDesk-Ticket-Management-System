@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>HelpDesk</h2>
+
+        <div>
+            <a href="my-tickets.html" class="action-link">My Tickets</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>Ticket Details</h1>
+
+        <section class="ticket-details-card">
+
+            <p><strong>Ticket ID:</strong> <span id="ticketId"></span></p>
+
+            <p><strong>Title:</strong> <span id="ticketTitle"></span></p>
+
+            <p><strong>Description:</strong></p>
+            <p id="ticketDescription"></p>
+
+            <p><strong>Priority:</strong> <span id="ticketPriority"></span></p>
+
+            <p><strong>Status:</strong> <span id="ticketStatus"></span></p>
+
+        </section>
+
+        <section class="comments-section">
+
+            <h2>Comments</h2>
+
+            <div id="commentsList">
+                Loading comments...
+            </div>
+
+            <form id="commentForm">
+
+                <div class="form-group">
+                    <label for="commentMessage">Add a Comment</label>
+
+                    <textarea
+                        id="commentMessage"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Write your comment..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Submit Comment
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/ticket-details.js"></script>
+    <script>
+    if (!checkRole(["EMPLOYEE", "ADMIN"])) {
+        throw new Error("Access denied");
+    }
+</script>
+
+</body>
+</html>

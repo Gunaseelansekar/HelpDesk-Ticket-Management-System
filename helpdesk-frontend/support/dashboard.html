@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Dashboard - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>HelpDesk</h2>
+
+        <div>
+            <span id="welcomeUser">Welcome, Support</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>Support Dashboard</h1>
+        <p>Manage your assigned support tickets.</p>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Assigned</h3>
+                <h2 id="totalTickets">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Open Tickets</h3>
+                <h2 id="openTickets">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>In Progress</h3>
+                <h2 id="inProgressTickets">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Resolved</h3>
+                <h2 id="resolvedTickets">0</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-actions">
+            <a href="assigned-tickets.html" class="action-link">
+                View Assigned Tickets
+            </a>
+        </section>
+
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/support.js"></script>
+    <script>
+    if (!checkRole(["SUPPORT", "ADMIN"])) {
+        throw new Error("Access denied");
+    }
+</script>
+
+</body>
+</html>

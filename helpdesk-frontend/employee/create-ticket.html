@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Ticket - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header class="dashboard-header">
+      <h2>HelpDesk</h2>
+
+      <div>
+        <a href="dashboard.html" class="action-link">Dashboard</a>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <div class="auth-box ticket-form-box">
+        <h1>Create New Ticket</h1>
+        <p>Describe your technical issue below.</p>
+
+        <form id="ticketForm">
+          <div class="form-group">
+            <label for="title">Ticket Title</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="Example: Internet connection issue"
+              minlength="3"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              rows="5"
+              minlength="10"
+              maxlength="1000"
+              placeholder="Explain your issue in detail..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" required>
+              <option value="">Select Priority</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+              <option value="URGENT">Urgent</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Submit Ticket</button>
+        </form>
+      </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/ticket.js"></script>
+
+    <script>
+      if (!checkRole(["EMPLOYEE", "ADMIN"])) {
+        throw new Error("Access denied");
+      }
+    </script>
+  </body>
+</html>

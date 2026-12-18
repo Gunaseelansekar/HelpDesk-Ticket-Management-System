@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Tickets - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>HelpDesk Admin</h2>
+        <div>
+            <span>Assign Tickets</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <h1>Assign Tickets</h1>
+        <p>Assign open tickets to support employees.</p>
+
+        <form id="assignTicketForm">
+
+            <label for="ticketId">Select Ticket</label>
+            <select id="ticketId" required>
+                <option value="">Loading tickets...</option>
+            </select>
+
+            <label for="employeeId">Select Support Employee</label>
+            <select id="employeeId" required>
+                <option value="">Loading employees...</option>
+            </select>
+
+            <button type="submit" class="btn-primary">
+                Assign Ticket
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <br>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/assign-tickets.js"></script>
+    <script>
+    if (!checkRole(["ADMIN"])) {
+        throw new Error("Access denied");
+    }
+</script>
+
+</body>
+</html>
