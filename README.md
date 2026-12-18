@@ -164,3 +164,22 @@ Java Full Stack Developer | BE Computer Science Engineering
 ## License
 
 This project is available for learning and educational purposes.
+## Application Screenshots
+
+### 1. Login Page
+![Login Page](screenshots/login.png)
+
+### 2. Registration Page
+![Registration Page](screenshots/register.png)
+
+### 3. Employee Dashboard
+![Employee Dashboard](screenshots/employee-dashboard.png)
+
+### 4. Support Dashboard
+![Support Dashboard](screenshots/support-dashboard.png)
+
+### 5. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 6. Manage Tickets
+![Manage Tickets](screenshots/manage-tickets.png)
